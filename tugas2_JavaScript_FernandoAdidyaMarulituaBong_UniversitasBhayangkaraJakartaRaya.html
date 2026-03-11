@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas 2 - Data Pegawai</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+        thead {
+            background-color: #f2f2f2;
+        }
+        tfoot {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Data Pegawai</h2>
+    <table id="tabelPegawai">
+        <thead>
+            <tr>
+                <th>Nama Pegawai</th>
+                <th>Umur</th>
+                <th>Jabatan</th>
+                <th>Status</th>
+                <th>Gaji Pokok</th>
+                <th>Tunjangan Jabatan</th>
+                <th>BPJS</th>
+                <th>Tunjangan Keluarga</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data akan diisi lewat JavaScript -->
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="8" id="totalGaji">Total Gaji: </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <script>
+        // Data pegawai
+        const pegawai = {
+            nama: "Dodi Prayodi",
+            umur: 25,
+            jabatan: "Manajer",
+            status: "Menikah"
+        };
+
+        // Hitung gaji pokok berdasarkan jabatan
+        let gapok = 0;
+        if (pegawai.jabatan === "Manajer") {
+            gapok = 15000000;
+        } else if (pegawai.jabatan === "Asisten Manajer") {
+            gapok = 10000000;
+        } else if (pegawai.jabatan === "Staff") {
+            gapok = 5000000;
+        }
+
+        // Hitung tunjangan jabatan (15% dari gapok)
+        const tunjanganJabatan = 0.15 * gapok;
+
+        // Hitung BPJS (10% dari gapok)
+        const bpjs = 0.10 * gapok;
+
+        // Hitung tunjangan keluarga (ternary operator)
+        const tunjanganKeluarga = (pegawai.status === "Menikah") ? 0.20 * gapok : 0;
+
+        // Hitung total gaji
+        const totalGaji = gapok + tunjanganJabatan + tunjanganKeluarga - bpjs;
+
+        // Masukkan data ke tabel
+        const tbody = document.querySelector("#tabelPegawai tbody");
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${pegawai.nama}</td>
+            <td>${pegawai.umur}</td>
+            <td>${pegawai.jabatan}</td>
+            <td>${pegawai.status}</td>
+            <td>Rp ${gapok.toLocaleString()}</td>
+            <td>Rp ${tunjanganJabatan.toLocaleString()}</td>
+            <td>Rp ${bpjs.toLocaleString()}</td>
+            <td>Rp ${tunjanganKeluarga.toLocaleString()}</td>
+        `;
+        tbody.appendChild(row);
+
+        // Isi total gaji di tfoot
+        document.getElementById("totalGaji").textContent = 
+            "Total Gaji: Rp " + totalGaji.toLocaleString();
+    </script>
+</body>
+</html>
